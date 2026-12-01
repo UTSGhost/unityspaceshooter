@@ -2,8 +2,7 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float speed = 10.0f;
-    public Score score;
+    public float speed = 1.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -14,8 +13,8 @@ public class Projectile : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        float amountToMove = 0.01f * speed;
-        transform.Translate(Vector3.up * amountToMove * Time.deltaTime, Space.Self);
+
+        transform.Translate(Vector3.up * speed * Time.deltaTime, Space.Self);
 
         if (transform.position.y > 20)
         {
@@ -32,7 +31,7 @@ public class Projectile : MonoBehaviour
         {
             Debug.Log("Hitting by some enemy");
             other.gameObject.GetComponent<Enemy>().Reset();
-            score.increaseScore();
+            Score.Instance.IncreaseScore();
             Destroy(this.gameObject);
         }
     }

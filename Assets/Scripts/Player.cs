@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 public class Player : MonoBehaviour
 {
-    public float speed = 10.0f;
+    public float speed = 1500.0f;
     public int lives = 3;
     public bool invulnerable = false;
 
@@ -15,6 +15,8 @@ public class Player : MonoBehaviour
     private GameObject Projectile;
     [SerializeField]
     private Transform leftWeaponPosition;
+    [SerializeField]
+    private Transform rightWeaponPosition;
     [SerializeField]
     private Camera camera;
     [SerializeField]
@@ -59,6 +61,7 @@ public class Player : MonoBehaviour
         if(Projectile != null && Input.GetKeyDown(KeyCode.Space))
         {
             Instantiate(Projectile, leftWeaponPosition.position, Quaternion.identity);
+            Instantiate(Projectile, rightWeaponPosition.position, Quaternion.identity);
         }
         Vector3 screenPosLeft = camera.WorldToViewportPoint(leftBorder.transform.position);
         Vector3 screenPosRight = camera.WorldToViewportPoint(rightBorder.transform.position);
