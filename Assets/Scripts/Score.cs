@@ -8,6 +8,14 @@ public class Score : MonoBehaviour
     [SerializeField] private TMP_Text label;
     private int score = 0;
 
+    void OnEnable()
+    {
+        Projectile.OnEnemyHit += IncreaseScore;
+    }
+    void OnDisable()
+    {
+        Projectile.OnEnemyHit -= IncreaseScore;
+    }
     private void Awake()
     {
         // Set up the Singleton

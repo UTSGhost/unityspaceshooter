@@ -1,14 +1,11 @@
+using System;
 using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    public float speed = 1.0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
-
+    [SerializeField]
+    private float speed = 1.0f;
+    public static event Action OnEnemyHit;
 
     // Update is called once per frame
     void Update()
@@ -30,8 +27,8 @@ public class Projectile : MonoBehaviour
         if (other.gameObject.TryGetComponent<Enemy>(out enemy))
         {
             Debug.Log("Hitting by some enemy");
-            other.gameObject.GetComponent<Enemy>().Reset();
-            Score.Instance.IncreaseScore();
+            enemy.Reset();
+            OnEnemyHit?.Invoke();
             Destroy(this.gameObject);
         }
     }
